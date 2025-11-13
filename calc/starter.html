@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 16px;
+      width: 300px;
+    }
+
+    #display {
+      background: #0f1724;
+      color: white;
+      font-size: 2rem;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: right;
+      margin-bottom: 10px;
+      min-height: 50px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    button {
+      padding: 14px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #e5e7eb;
+    }
+
+    button:focus {
+      outline: 3px solid rgba(11, 95, 255, 0.4);
+      outline-offset: 2px;
+    }
+
+    button.op { background: #dbeafe; }
+    button.equals { background: #2563eb; color: white; grid-column: 4; }
+    button.zero { grid-column: 1 / 3; }
+  </style>
+</head>
+<body>
+  <main class="calculator" role="application" aria-label="Calculator">
+    <div id="display" aria-live="polite" aria-atomic="true" tabindex="0">0</div>
+
+    <div class="buttons">
+      <button data-action="all-clear" aria-label="All Clear">AC</button>
+      <button data-action="clear" aria-label="Clear Entry">C</button>
+      <button data-action="backspace" aria-label="Backspace">⌫</button>
+      <button data-op="/" class="op" aria-label="Divide">÷</button>
+
+      <button data-digit="7" aria-label="Seven">7</button>
+      <button data-digit="8" aria-label="Eight">8</button>
+      <button data-digit="9" aria-label="Nine">9</button>
+      <button data-op="*" class="op" aria-label="Multiply">×</button>
+
+      <button data-digit="4" aria-label="Four">4</button>
+      <button data-digit="5" aria-label="Five">5</button>
+      <button data-digit="6" aria-label="Six">6</button>
+      <button data-op="-" class="op" aria-label="Subtract">−</button>
+
+      <button data-digit="1" aria-label="One">1</button>
+      <button data-digit="2" aria-label="Two">2</button>
+      <button data-digit="3" aria-label="Three">3</button>
+      <button data-op="+" class="op" aria-label="Add">+</button>
+
+      <button data-digit="0" class="zero" aria-label="Zero">0</button>
+      <button data-digit="." aria-label="Decimal Point">.</button>
+      <button data-action="evaluate" class="equals" aria-label="Equals">=</button>
+    </div>
+
+    <section class="history" aria-label="History" style="margin-top:10px;">
+      <h2 style="font-size:1rem;">History</h2>
+      <ul id="historyList" style="max-height:120px;overflow:auto;margin:0;padding-left:20px;"></ul>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
